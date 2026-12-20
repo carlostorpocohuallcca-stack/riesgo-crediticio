@@ -27,7 +27,7 @@ import seaborn as sns
 # CONFIGURACIÓN (edita solo estas dos líneas antes de publicar)
 # ----------------------------------------------------------------------------
 AUTOR = "Carlos Daniel Torpoco Huallcca"
-REPO_URL = "https://github.com/TU_USUARIO/TU_REPOSITORIO"   # <-- cambia esto
+REPO_URL = "https://github.com/carlostorpocohuallcca-stack/riesgo-crediticio"   # <-- cambia esto
 
 FUENTE = "Fuente: Yeh (2009), UCI Machine Learning Repository"
 CITA_APA = ("Yeh, I. (2009). Default of Credit Card Clients [Dataset]. "

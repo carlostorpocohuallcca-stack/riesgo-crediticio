@@ -22,13 +22,13 @@ from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph,
 # COMPLETA ESTOS DATOS ANTES DE EJECUTAR
 # ============================================================================
 CURSO = "Fundamentos de Ciencia de Datos"
-NRC = "COMPLETAR_NRC"
-DOCENTE = "COMPLETAR_NOMBRE_DEL_DOCENTE"
+NRC = "3000"
+DOCENTE = "EDDY SANTIAGO ZEVALLOS QUISPE"
 ESTUDIANTE = "Carlos Daniel Torpoco Huallcca"
 PERIODO = "2026-20"
 FECHA = "19 de diciembre de 2026"
-REPO_URL = "https://github.com/TU_USUARIO/TU_REPOSITORIO"
-PAGINA_URL = "https://TU_USUARIO.github.io/TU_REPOSITORIO/"
+REPO_URL = "https://github.com/carlostorpocohuallcca-stack/riesgo-crediticio"
+PAGINA_URL = "https://carlostorpocohuallcca-stack.github.io/riesgo-crediticio/"
 VIDEO_URL = "COMPLETAR_ENLACE_DEL_VIDEO"
 # ============================================================================
 
