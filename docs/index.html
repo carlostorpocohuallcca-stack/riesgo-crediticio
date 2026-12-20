@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesgo crediticio y comportamiento de pago</title><style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:900px;margin:0 auto;padding:1.2rem;
+line-height:1.55;color:#1a202c;background:#fff}
+h1{font-size:1.7rem;margin-bottom:.2rem} h2{margin-top:2.2rem;border-bottom:2px solid #bee3f8;padding-bottom:.2rem}
+.sub{color:#4a5568;margin-top:0} figure{margin:1.2rem 0} img{max-width:100%;height:auto;border:1px solid #e2e8f0}
+figcaption{font-size:.9rem;color:#4a5568} table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto}
+th,td{border:1px solid #cbd5e0;padding:.35rem .5rem;text-align:left} th{background:#ebf8ff}
+.nota{background:#f7fafc;border-left:4px solid #3182ce;padding:.6rem .9rem}
+footer{margin-top:3rem;font-size:.85rem;color:#718096}
+@media (prefers-color-scheme: dark){body{background:#1a202c;color:#edf2f7}th{background:#2a4365}
+th,td{border-color:#4a5568}.nota{background:#2d3748}img{background:#fff}.sub,figcaption{color:#a0aec0}}
+</style></head><body>
+<h1>Riesgo crediticio y comportamiento de pago</h1>
+<p class="sub">Trabajo final · Fundamentos de Ciencia de Datos · ISIL 2026-20 · Carlos Daniel Torpoco Huallcca</p>
+
+<h2>1. Pregunta, público y decisión</h2>
+<p><strong>Pregunta:</strong> ¿Qué características de los clientes y qué hábitos de pago se asocian con un mayor
+incumplimiento de la tarjeta de crédito en el mes siguiente?</p>
+<p><strong>Quién lo usa:</strong> un analista o gerente de riesgo crediticio de un banco o financiera.
+<strong>Decisión que apoya:</strong> a qué clientes priorizar con cobranza preventiva y cómo revisar los límites de crédito.</p>
+
+<h2>2. Datos</h2>
+<p>Dataset <em>Default of Credit Card Clients</em>: pagos de 30,000 clientes de un banco de Taiwan entre abril y
+setiembre de 2005. Licencia CC BY 4.0 (uso permitido citando la fuente). Los datos están anonimizados (sin nombres ni documentos).
+Se descargan por código con la librería <code>ucimlrepo</code>.</p>
+<p class="nota">Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H. <a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients">Ver fuente</a></p>
+
+<h2>3. Limpieza de datos</h2>
+<p>Se partió con <strong>30,000</strong> registros y se terminó con <strong>29,965</strong>.</p>
+<table><tr><th>Paso</th><th>Registros antes</th><th>Registros después</th><th>Detalle</th></tr><tr><td>Valores faltantes</td><td>30,000</td><td>30,000</td><td>0 celdas vacías encontradas</td></tr><tr><td>Tipos de datos</td><td>30,000</td><td>30,000</td><td>Todas las columnas convertidas a entero</td></tr><tr><td>Duplicados</td><td>30,000</td><td>29,965</td><td>35 filas idénticas eliminadas</td></tr><tr><td>Formatos / categorías</td><td>29,965</td><td>29,965</td><td>EDUCATION 0, 5 y 6 → 4 «Otros» (345 filas); MARRIAGE 0 → 3 «Otros» (54 filas)</td></tr><tr><td>Validación de rangos</td><td>29,965</td><td>29,965</td><td>Edad ≥ 18 y límite de crédito > 0</td></tr></table>
+<p>Decisión: en la variable de atraso, los valores −2, −1 y 0 se agruparon como «sin atraso», porque −2 y 0 no están documentados por la fuente.</p>
+
+<h2>4. Estadísticas descriptivas</h2>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>n</th>
+      <th>media</th>
+      <th>desv. est.</th>
+      <th>mínimo</th>
+      <th>mediana</th>
+      <th>máximo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Límite de crédito (NT$)</th>
+      <td>29,965.0</td>
+      <td>167,442.0</td>
+      <td>129,760.1</td>
+      <td>10,000.0</td>
+      <td>140,000.0</td>
+      <td>1,000,000.0</td>
+    </tr>
+    <tr>
+      <th>Edad (años)</th>
+      <td>29,965.0</td>
+      <td>35.5</td>
+      <td>9.2</td>
+      <td>21.0</td>
+      <td>34.0</td>
+      <td>79.0</td>
+    </tr>
+    <tr>
+      <th>Monto de factura sept. (NT$)</th>
+      <td>29,965.0</td>
+      <td>51,283.0</td>
+      <td>73,658.1</td>
+      <td>-165,580.0</td>
+      <td>22,438.0</td>
+      <td>964,511.0</td>
+    </tr>
+    <tr>
+      <th>Pago realizado sept. (NT$)</th>
+      <td>29,965.0</td>
+      <td>5,670.1</td>
+      <td>16,571.8</td>
+      <td>0.0</td>
+      <td>2,102.0</td>
+      <td>873,552.0</td>
+    </tr>
+    <tr>
+      <th>Máximo de meses de atraso (6 meses)</th>
+      <td>29,965.0</td>
+      <td>0.7</td>
+      <td>1.1</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>8.0</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5. Visualizaciones e interpretación</h2>
+<figure><img src="figs/g1_distribucion.png" alt="Gráfico 1. Distribución general"><figcaption>Gráfico 1. Distribución general. Fuente: Yeh (2009), UCI Machine Learning Repository.</figcaption></figure><p>De 29,965 clientes, 6,630 (22.1%) no pagaron el mes siguiente. Las clases están desbalanceadas: la mayoría cumple.</p><figure><img src="figs/g2_atraso.png" alt="Gráfico 2. Atraso del mes anterior"><figcaption>Gráfico 2. Atraso del mes anterior. Fuente: Yeh (2009), UCI Machine Learning Repository.</figcaption></figure><p>Quienes no tenían atraso incumplen en 13.8%; con 3 meses o más de atraso la tasa es 71.9%, unas 5.2 veces mayor.</p><figure><img src="figs/g3_limite.png" alt="Gráfico 3. Límite de crédito"><figcaption>Gráfico 3. Límite de crédito. Fuente: Yeh (2009), UCI Machine Learning Repository.</figcaption></figure><p>La tasa va de 31.8% en el grupo de menor límite (10–50 mil) a 13.8% en el de mayor límite (270–1000 mil).</p><figure><img src="figs/g4_perfil.png" alt="Gráfico 4. Edad y nivel educativo"><figcaption>Gráfico 4. Edad y nivel educativo. Fuente: Yeh (2009), UCI Machine Learning Repository.</figcaption></figure><p>Por edad, la tasa más alta es del grupo «60 o más» (28.3%) y la más baja del grupo «30-39» (20.3%). Por educación (grupos con 1 000 clientes o más), «Secundaria» tiene 25.2% y «Posgrado» 19.2%.</p><figure><img src="figs/g5_correlacion.png" alt="Gráfico 5. Correlaciones"><figcaption>Gráfico 5. Correlaciones. Fuente: Yeh (2009), UCI Machine Learning Repository.</figcaption></figure><p>La variable con mayor correlación absoluta es max_atraso (r = +0.37). Correlación no implica causalidad.</p>
+
+<h2>6. Hallazgos</h2>
+<ol><li>El historial de pago es la señal más fuerte: con 3 meses o más de atraso el incumplimiento es 71.9%, frente a 13.8% sin atraso.</li><li>El límite de crédito también se asocia con el riesgo: 13.8% en el grupo con menor tasa (270–1000 mil) y 31.8% en el de mayor tasa (10–50 mil).</li><li>El perfil del cliente también marca diferencias, aunque menores que el historial de pago: 8.1 puntos porcentuales entre grupos de edad y 5.9 entre niveles educativos (grupos con 1 000 clientes o más).</li></ol>
+
+<h2>7. Limitaciones y consideración ética</h2>
+<ul>
+<li>Los datos son de un solo banco de Taiwan y de 2005: no representan a clientes del Perú de hoy.</li>
+<li>Solo cubren seis meses y miden el incumplimiento del mes siguiente; no hay ingresos ni deudas en otras entidades.</li>
+<li>Las asociaciones encontradas no prueban causalidad.</li>
+<li>Los códigos −2 y 0 de atraso y algunas categorías de educación y estado civil no están documentados en la fuente.</li>
+<li><strong>Ética:</strong> variables como sexo, edad o estado civil podrían generar discriminación si se usaran para negar crédito.
+Este análisis es descriptivo y no debe usarse para decisiones automáticas sobre personas.</li>
+</ul>
+
+<h2>8. Herramientas</h2>
+<p>Python, pandas, NumPy, Matplotlib, Seaborn, ucimlrepo. Asistente de IA usado como apoyo para escribir y revisar el código.</p>
+
+<h2>9. Repositorio</h2>
+<p><a href="https://github.com/TU_USUARIO/TU_REPOSITORIO">Código y datos en GitHub</a></p>
+<footer>Página generada automáticamente por <code>analisis.py</code> el 2026-12-19.</footer>
+</body></html>

@@ -1,0 +1,130 @@
+{
+  "registros_antes": 30000,
+  "registros_despues": 29965,
+  "pasos_limpieza": [
+    {
+      "paso": "Valores faltantes",
+      "antes": 30000,
+      "despues": 30000,
+      "detalle": "0 celdas vacías encontradas"
+    },
+    {
+      "paso": "Tipos de datos",
+      "antes": 30000,
+      "despues": 30000,
+      "detalle": "Todas las columnas convertidas a entero"
+    },
+    {
+      "paso": "Duplicados",
+      "antes": 30000,
+      "despues": 29965,
+      "detalle": "35 filas idénticas eliminadas"
+    },
+    {
+      "paso": "Formatos / categorías",
+      "antes": 29965,
+      "despues": 29965,
+      "detalle": "EDUCATION 0, 5 y 6 → 4 «Otros» (345 filas); MARRIAGE 0 → 3 «Otros» (54 filas)"
+    },
+    {
+      "paso": "Validación de rangos",
+      "antes": 29965,
+      "despues": 29965,
+      "detalle": "Edad ≥ 18 y límite de crédito > 0"
+    }
+  ],
+  "incumplen": 6630,
+  "tasa_global_pct": 22.13,
+  "tasa_por_atraso": {
+    "Sin atraso": 13.84,
+    "1 mes": 34.03,
+    "2 meses": 69.13,
+    "3 meses o más": 71.92
+  },
+  "tasa_por_limite": {
+    "10–50 mil": 31.79,
+    "50–100 mil": 25.83,
+    "100–180 mil": 19.87,
+    "180–270 mil": 16.87,
+    "270–1000 mil": 13.77
+  },
+  "tasa_por_edad": {
+    "Hasta 29": 22.87,
+    "30-39": 20.27,
+    "40-49": 22.94,
+    "50-59": 24.86,
+    "60 o más": 28.32
+  },
+  "tasa_por_educacion": {
+    "Posgrado": 19.24,
+    "Universidad": 23.74,
+    "Secundaria": 25.17,
+    "Otros": 7.05
+  },
+  "correlaciones_top10": {
+    "PAY_AMT2": -0.059,
+    "PAY_AMT1": -0.073,
+    "LIMIT_BAL": -0.154,
+    "PAY_6": 0.187,
+    "PAY_5": 0.204,
+    "PAY_4": 0.217,
+    "PAY_3": 0.235,
+    "PAY_2": 0.264,
+    "PAY_1": 0.325,
+    "max_atraso": 0.37
+  },
+  "estadisticas": {
+    "Límite de crédito (NT$)": {
+      "n": 29965.0,
+      "media": 167442.0,
+      "desv. est.": 129760.1,
+      "mínimo": 10000.0,
+      "mediana": 140000.0,
+      "máximo": 1000000.0
+    },
+    "Edad (años)": {
+      "n": 29965.0,
+      "media": 35.5,
+      "desv. est.": 9.2,
+      "mínimo": 21.0,
+      "mediana": 34.0,
+      "máximo": 79.0
+    },
+    "Monto de factura sept. (NT$)": {
+      "n": 29965.0,
+      "media": 51283.0,
+      "desv. est.": 73658.1,
+      "mínimo": -165580.0,
+      "mediana": 22438.0,
+      "máximo": 964511.0
+    },
+    "Pago realizado sept. (NT$)": {
+      "n": 29965.0,
+      "media": 5670.1,
+      "desv. est.": 16571.8,
+      "mínimo": 0.0,
+      "mediana": 2102.0,
+      "máximo": 873552.0
+    },
+    "Máximo de meses de atraso (6 meses)": {
+      "n": 29965.0,
+      "media": 0.7,
+      "desv. est.": 1.1,
+      "mínimo": 0.0,
+      "mediana": 0.0,
+      "máximo": 8.0
+    }
+  },
+  "hallazgos": [
+    "El historial de pago es la señal más fuerte: con 3 meses o más de atraso el incumplimiento es 71.9%, frente a 13.8% sin atraso.",
+    "El límite de crédito también se asocia con el riesgo: 13.8% en el grupo con menor tasa (270–1000 mil) y 31.8% en el de mayor tasa (10–50 mil).",
+    "El perfil del cliente también marca diferencias, aunque menores que el historial de pago: 8.1 puntos porcentuales entre grupos de edad y 5.9 entre niveles educativos (grupos con 1 000 clientes o más)."
+  ],
+  "interpretaciones": {
+    "g1": "De 29,965 clientes, 6,630 (22.1%) no pagaron el mes siguiente. Las clases están desbalanceadas: la mayoría cumple.",
+    "g2": "Quienes no tenían atraso incumplen en 13.8%; con 3 meses o más de atraso la tasa es 71.9%, unas 5.2 veces mayor.",
+    "g3": "La tasa va de 31.8% en el grupo de menor límite (10–50 mil) a 13.8% en el de mayor límite (270–1000 mil).",
+    "g4": "Por edad, la tasa más alta es del grupo «60 o más» (28.3%) y la más baja del grupo «30-39» (20.3%). Por educación (grupos con 1 000 clientes o más), «Secundaria» tiene 25.2% y «Posgrado» 19.2%.",
+    "g5": "La variable con mayor correlación absoluta es max_atraso (r = +0.37). Correlación no implica causalidad."
+  }
+}
