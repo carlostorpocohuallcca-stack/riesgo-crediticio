@@ -29,7 +29,7 @@ PERIODO = "2026-20"
 FECHA = "19 de diciembre de 2026"
 REPO_URL = "https://github.com/carlostorpocohuallcca-stack/riesgo-crediticio"
 PAGINA_URL = "https://carlostorpocohuallcca-stack.github.io/riesgo-crediticio/"
-VIDEO_URL = "COMPLETAR_ENLACE_DEL_VIDEO"
+VIDEO_URL = ""
 # ============================================================================
 
 BASE = Path(__file__).resolve().parent
