@@ -35,4 +35,4 @@ docs/                # página publicada (GitHub Pages), gráficos y resultados.
 Python, pandas, NumPy, Matplotlib, Seaborn, ucimlrepo. Asistente de IA como apoyo para escribir y revisar el código.
 
 ## Página publicada
-Enlace de GitHub Pages: _(pegar aquí la URL cuando esté activa)_
+Enlace de GitHub Pages: https://carlostorpocohuallcca-stack.github.io/riesgo-crediticio/
